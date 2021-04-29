@@ -79,3 +79,7 @@ inputChangeHandle:function(e){
 }
 
 条件渲染
+block只是控制属性（wx：）的载体，页面渲染过程中没有实际意义
+wx：if当条件为假的时候是不渲染的（这个标签不工作）
+hidden标签仍然会工作，只是不显示在界面上
+
