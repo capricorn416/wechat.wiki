@@ -31,7 +31,8 @@ app.wxss：
   wx对象，用来提供核心API
 3.小程序的JS是支持CommonJS规范的（不支持exports.xxx 只支持module.exports）
 
-界面层的数据绑定
+界面层
+数据绑定
 1.数据在哪（当前页面对象的data属性中）
 2.绑定到哪里去（想绑定到哪就在那里用mustache语法{{}}输出）
 mustache
@@ -51,6 +52,30 @@ wx：if是用来根据一个bool值决定显示或隐藏
 事件处理
 console.dir()将一个对象以树状形式打印到控制台
 基本的时间使用就是通过给组件添加一个"bind+事件名"的属性，属性的值指向一个定义在当前页面对象中JS方法
+事件处理函数中的this指向的还是页面对象
 
 事件冒泡
 catch+事件名是绑定事件且阻止冒泡
+
+如果需要给事件处理函数指定参数只能通过dataset方式
+e.target拿到的就是点击的元素
+dataset指的是元素上所有以data-开头的属性集合
+
+数据流
+this.setData是用来改变data中的数据
+它与直接赋值区别在于setData可以通知界面做出变化，直接赋值没有办法实现这一点
+
+passwordChangeHandle:function(e){
+  this.setData({
+    password:e.detail.value
+  })
+}
+
+inputChangeHandle:function(e){
+  var prop=e.target.dataset.prop
+  var changed={}
+  changed[prop]=e.detail.value
+  this.setData(changed)
+}
+
+条件渲染
